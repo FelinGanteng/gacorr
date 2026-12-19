@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MyVidey - Share Video Gampang</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:sans-serif}
+  body{background:#0a0a0a;color:white;padding:20px}
+  .top{text-align:center;padding:20px 0}
+  .top h1{font-size:32px}
+  .top h1 span{color:#00ff88}
+  .top p{color:#aaa;margin-top:8px}
+  .upload-box{max-width:600px;margin:20px auto;background:#1a1a1a;padding:20px;border-radius:16px;border:2px dashed #333;text-align:center}
+  .upload-box input{margin:15px 0}
+  .btn{display:block;background:#00ff88;color:black;padding:14px;border:none;border-radius:10px;font-weight:bold;width:100%;cursor:pointer;font-size:16px}
+  .grid{max-width:900px;margin:30px auto;display:grid;grid-template-columns:1fr 1fr;gap:15px}
+  .card{background:#1a1a1a;border-radius:12px;overflow:hidden}
+  .card video{width:100%;display:block}
+  .card .info{padding:12px}
+  .card .info b{display:block}
+  .card .info small{color:#888}
+  .link{color:#00ff88;font-size:13px;word-break:break-all}
+  @media(max-width:600px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <h1>My<span>Videy</span></h1>
+  <p>Upload video, dapet link, langsung share ke WA</p>
+</div>
+
+<div class="upload-box">
+  <h3>📤 Upload Video Kamu</h3>
+  <p style="color:#aaa;font-size:14px;margin-top:5px">Pilih video dari HP kamu, nanti langsung ke-preview di bawah</p>
+  <input type="file" id="fileInput" accept="video/*">
+  <input type="text" id="judul" placeholder="Kasih judul video, contoh: Vlog Jambi" style="width:100%;padding:12px;border-radius:10px;border:none;margin-bottom:10px">
+  <button class="btn" onclick="tambahVideo()">Upload & Buat Link</button>
+  <p id="hasilLink" style="margin-top:12px;color:#00ff88"></p>
+</div>
+
+<div class="grid" id="listVideo">
+  <!-- Contoh video bawaan -->
+  <div class="card">
+    <video controls src="https://www.w3schools.com/html/mov_bbb.mp4"></video>
+    <div class="info"><b>Contoh Video 1 - Vlog</b><small>Baru saja • 1.2K views</small><br><span class="link">myvidey.my.id/v?id=contoh1</span></div>
+  </div>
+  <div class="card">
+    <video controls src="https://www.w3schools.com/html/movie.mp4"></video>
+    <div class="info"><b>Contoh Video 2 - Tutorial</b><small>2 jam lalu • 856 views</small><br><span class="link">myvidey.my.id/v?id=contoh2</span></div>
+  </div>
+</div>
+
+<script>
+function tambahVideo(){
+  let file = document.getElementById('fileInput').files[0];
+  let judul = document.getElementById('judul').value || 'Video Tanpa Judul';
+  if(!file){ alert('Pilih dulu videonya!'); return; }
+  let url = URL.createObjectURL(file);
+  let id = Math.random().toString(36).substring(2,7);
+  let html = `<div class="card"><video controls src="${url}"></video><div class="info"><b>${judul}</b><small>Baru saja • 0 views</small><br><span class="link">myvidey.my.id/v?id=${id}</span></div></div>`;
+  document.getElementById('listVideo').insertAdjacentHTML('afterbegin', html);
+  document.getElementById('hasilLink').innerText = 'Link kamu: myvidey.my.id/v?id=' + id + ' (copy dan share!)';
+}
+</script>
+
+</body>
+</html>
