@@ -3,67 +3,78 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MyVidey - Share Video Gampang</title>
+<title>Download TikTok HD - Tanpa Watermark</title>
 <style>
   *{margin:0;padding:0;box-sizing:border-box;font-family:sans-serif}
-  body{background:#0a0a0a;color:white;padding:20px}
-  .top{text-align:center;padding:20px 0}
-  .top h1{font-size:32px}
-  .top h1 span{color:#00ff88}
-  .top p{color:#aaa;margin-top:8px}
-  .upload-box{max-width:600px;margin:20px auto;background:#1a1a1a;padding:20px;border-radius:16px;border:2px dashed #333;text-align:center}
-  .upload-box input{margin:15px 0}
-  .btn{display:block;background:#00ff88;color:black;padding:14px;border:none;border-radius:10px;font-weight:bold;width:100%;cursor:pointer;font-size:16px}
-  .grid{max-width:900px;margin:30px auto;display:grid;grid-template-columns:1fr 1fr;gap:15px}
-  .card{background:#1a1a1a;border-radius:12px;overflow:hidden}
-  .card video{width:100%;display:block}
-  .card .info{padding:12px}
-  .card .info b{display:block}
-  .card .info small{color:#888}
-  .link{color:#00ff88;font-size:13px;word-break:break-all}
-  @media(max-width:600px){.grid{grid-template-columns:1fr}}
+  body{background:#0a0a0a;color:white;text-align:center;padding:20px}
+  h1{font-size:28px} h1 span{color:#25F4EE}
+  h1 b{color:#FE2C55}
+  p{color:#aaa;margin:10px 0 20px}
+  .box{max-width:600px;margin:0 auto;background:#1a1a1a;padding:20px;border-radius:16px}
+  input{width:100%;padding:14px;border-radius:10px;border:1px solid #333;background:#222;color:white}
+  .btn{background:#FE2C55;color:white;border:none;padding:15px;width:100%;border-radius:10px;font-weight:bold;font-size:16px;cursor:pointer;margin-top:12px}
+  .btn2{background:#25F4EE;color:black}
+  #hasil{display:none;margin-top:20px;background:#222;padding:15px;border-radius:12px;text-align:left}
+  #hasil img{width:80px;height:80px;border-radius:50%;object-fit:cover}
+  video{width:100%;border-radius:12px;margin-top:12px;background:#000}
+  .row{display:flex;gap:12px;align-items:center}
+  .loading{color:#ffcc00;margin-top:12px;display:none}
 </style>
 </head>
 <body>
 
-<div class="top">
-  <h1>My<span>Videy</span></h1>
-  <p>Upload video, dapet link, langsung share ke WA</p>
-</div>
+<h1><span>TikTok</span> <b>Downloader</b> HD</h1>
+<p>Download Video TikTok Tanpa Watermark • Gratis • HD</p>
 
-<div class="upload-box">
-  <h3>📤 Upload Video Kamu</h3>
-  <p style="color:#aaa;font-size:14px;margin-top:5px">Pilih video dari HP kamu, nanti langsung ke-preview di bawah</p>
-  <input type="file" id="fileInput" accept="video/*">
-  <input type="text" id="judul" placeholder="Kasih judul video, contoh: Vlog Jambi" style="width:100%;padding:12px;border-radius:10px;border:none;margin-bottom:10px">
-  <button class="btn" onclick="tambahVideo()">Upload & Buat Link</button>
-  <p id="hasilLink" style="margin-top:12px;color:#00ff88"></p>
-</div>
+<div class="box">
+  <input id="link" placeholder="Paste link TikTok di sini... contoh: https://vt.tiktok.com/xxxx">
+  <button class="btn" onclick="download()">⬇️ DOWNLOAD SEKARANG</button>
+  <p class="loading" id="loading">⏳ Lagi ngambil video, tunggu sebentar...</p>
 
-<div class="grid" id="listVideo">
-  <!-- Contoh video bawaan -->
-  <div class="card">
-    <video controls src="https://www.w3schools.com/html/mov_bbb.mp4"></video>
-    <div class="info"><b>Contoh Video 1 - Vlog</b><small>Baru saja • 1.2K views</small><br><span class="link">myvidey.my.id/v?id=contoh1</span></div>
-  </div>
-  <div class="card">
-    <video controls src="https://www.w3schools.com/html/movie.mp4"></video>
-    <div class="info"><b>Contoh Video 2 - Tutorial</b><small>2 jam lalu • 856 views</small><br><span class="link">myvidey.my.id/v?id=contoh2</span></div>
+  <div id="hasil">
+    <div class="row">
+      <img id="foto" src="">
+      <div>
+        <b id="nama">@username</b><br>
+        <small id="judul" style="color:#aaa"></small>
+      </div>
+    </div>
+    <video id="player" controls></video>
+    <a id="btnDL" href="#" download target="_blank"><button class="btn btn2">⬇️ DOWNLOAD VIDEO HD (No Watermark)</button></a>
+    <a id="btnMP3" href="#" download target="_blank"><button class="btn" style="background:#333;margin-top:8px">🎵 DOWNLOAD MP3 / LAGU-NYA AJA</button></a>
   </div>
 </div>
+
+<p style="font-size:13px;color:#666;margin-top:20px">© 2026 Jeamar Downloader | Hanya untuk video sendiri / yang sudah diizinkan pemiliknya</p>
 
 <script>
-function tambahVideo(){
-  let file = document.getElementById('fileInput').files[0];
-  let judul = document.getElementById('judul').value || 'Video Tanpa Judul';
-  if(!file){ alert('Pilih dulu videonya!'); return; }
-  let url = URL.createObjectURL(file);
-  let id = Math.random().toString(36).substring(2,7);
-  let html = `<div class="card"><video controls src="${url}"></video><div class="info"><b>${judul}</b><small>Baru saja • 0 views</small><br><span class="link">myvidey.my.id/v?id=${id}</span></div></div>`;
-  document.getElementById('listVideo').insertAdjacentHTML('afterbegin', html);
-  document.getElementById('hasilLink').innerText = 'Link kamu: myvidey.my.id/v?id=' + id + ' (copy dan share!)';
+async function download(){
+  let url = document.getElementById('link').value.trim();
+  if(!url){ alert('Paste dulu link TikTok-nya!'); return; }
+  document.getElementById('loading').style.display='block';
+  document.getElementById('hasil').style.display='none';
+  try{
+    // Pakai API publik gratis tikwm
+    let res = await fetch('https://api.tikwm.com/api/?url=' + encodeURIComponent(url));
+    let data = await res.json();
+    if(!data.data || !data.data.play){
+      alert('Gagal! Coba link lain, atau video-nya private / dihapus');
+      document.getElementById('loading').style.display='none';
+      return;
+    }
+    document.getElementById('loading').style.display='none';
+    document.getElementById('hasil').style.display='block';
+    document.getElementById('foto').src = data.data.author.avatar;
+    document.getElementById('nama').innerText = '@' + data.data.author.nickname;
+    document.getElementById('judul').innerText = data.data.title.substring(0,80);
+    document.getElementById('player').src = data.data.play;
+    document.getElementById('btnDL').href = data.data.play;
+    document.getElementById('btnMP3').href = data.data.music;
+  }catch(e){
+    alert('Error, coba lagi! Mungkin server API lagi penuh');
+    document.getElementById('loading').style.display='none';
+  }
 }
 </script>
-
 </body>
 </html>
